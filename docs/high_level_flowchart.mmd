@@ -1,0 +1,13 @@
+flowchart TD
+    A[Student/HOD UI] -->|Login/Register| B[AuthController]
+    B -->|JWT token| A
+    A -->|Submit complaint + images| C[StudentController]
+    C --> D[ComplaintService]
+    C -->|images| E[FileStorageService (Mongo GridFS)]
+    E -->|GridFS fileId| D
+    D -->|persist| F[(MongoDB)]
+    A -->|View complaints| G[Student/HOD Dashboards]
+    G --> D
+    A -->|Resolve/Like| H[HodController / StudentController]
+    H --> D
+    D -->|status/likes updates| A
